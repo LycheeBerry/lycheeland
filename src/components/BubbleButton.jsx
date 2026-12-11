@@ -1,6 +1,7 @@
 const colors = {
   pink: 'from-[#ffb3d6] to-bubblegum border-berry',
   blue: 'from-sky to-babyblue border-[#4a90c9]',
+  yellow: 'from-[#fff3c4] to-[#ffd166] border-[#d9963a]',
   lavender: 'from-lilac to-lavender border-[#8466d6]',
 }
 

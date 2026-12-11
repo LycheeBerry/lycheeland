@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import { projects, getProject } from './data/projects'
 import RetroWindow from './components/RetroWindow'
 import BubbleButton from './components/BubbleButton'
-import GameTile from './components/GameTile'
 import Screenshot from './components/Screenshot'
 import SparkleCursor from './components/SparkleCursor'
 import StickerRoom from './rooms/StickerRoom'
 import Dolltopia from './rooms/Dolltopia'
+import Town from './Town'
 
 const rooms = { stickers: StickerRoom, dolltopia: Dolltopia }
 
@@ -28,28 +28,20 @@ export default function App() {
   return (
     <>
       <SparkleCursor />
-      <main className="mx-auto max-w-5xl px-4 py-8">
-        <header className="mb-8 text-center">
-          <a href="#/" className="inline-block">
-            <h1 className="font-pixel text-5xl text-berry [text-shadow:3px_3px_0_#fff,5px_5px_0_var(--color-lavender)] sm:text-7xl">
+      {Room ? (
+        <main className="mx-auto max-w-5xl px-4 py-8">
+          <a href="#/" className="mb-6 block text-center">
+            <h1 className="font-round text-5xl font-extrabold text-white [-webkit-text-stroke:3px_var(--color-berry)] [paint-order:stroke] [text-shadow:0_5px_0_var(--color-bubblegum)]">
               Lychee Land
             </h1>
           </a>
-          <p className="mt-2 font-pixel text-lg">✦ games, art &amp; little websites ✦</p>
-        </header>
-
-        {Room ? (
           <RetroWindow title={playing.title} onClose={() => (location.hash = '#/')} className="animate-pop">
             <Room project={playing} />
           </RetroWindow>
-        ) : (
-          <RetroWindow title="Game Lobby">
-            <div className="grid grid-cols-2 gap-6 p-2 sm:grid-cols-3 lg:grid-cols-4">
-              {projects.map((p) => <GameTile key={p.id} project={p} onOpen={setPreview} />)}
-            </div>
-          </RetroWindow>
-        )}
-      </main>
+        </main>
+      ) : (
+        <Town onOpen={setPreview} />
+      )}
 
       {preview && (
         <div className="fixed inset-0 z-40 grid place-items-center bg-ink/30 p-4" onClick={() => setPreview(null)}>

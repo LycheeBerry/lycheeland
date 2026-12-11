@@ -11,6 +11,7 @@
   --color-ink: #5a3d7a;
   --font-pixel: "Pixelify Sans", monospace;
   --font-cute: "Fredoka", system-ui, sans-serif;
+  --font-round: "Baloo 2", "Fredoka", sans-serif;
 }
 
 @layer base {
