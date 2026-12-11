@@ -75,6 +75,10 @@
   30% { transform: rotate(-2.5deg); }
   70% { transform: rotate(2deg); }
 }
+@keyframes lip-sync {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
 @keyframes blink {
   0%, 93%, 100% { opacity: 0; }
   94.5%, 97.5% { opacity: 1; }
@@ -92,6 +96,7 @@
 .animate-flutter-left { animation: flutter-l var(--flap, 0.6s) ease-in-out infinite; }
 .animate-flutter-right { animation: flutter-r var(--flap, 0.6s) ease-in-out infinite 0.06s; }
 .animate-head-sway { animation: head-sway 5s ease-in-out infinite; }
+.animate-lip-sync { animation: lip-sync 0.32s steps(1) infinite; }
 .animate-blink { animation: blink 4.2s linear infinite 1.5s; opacity: 0; }
 .animate-leap { animation: leap 0.65s cubic-bezier(.3, 0, .3, 1); }
 .animate-sparkle { animation: sparkle 1.1s ease-in-out infinite; }
