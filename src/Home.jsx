@@ -31,7 +31,7 @@ function AppBar() {
   return (
     <nav aria-label="Leeann's apps" className="mx-auto mb-3 flex max-w-[1100px] items-center gap-2 overflow-x-auto rounded-2xl border-4 border-white bg-white px-3 py-1.5 shadow-[0_4px_0_#e7799d] [scrollbar-width:none]">
       <span className="mr-1 shrink-0 font-pixel text-xs leading-tight text-berry">
-        play my apps at<b className={`block text-xl font-normal text-[#ff4f86] ${script}`}>Lychee Land</b>
+        play my apps at<b className={`block text-xl font-normal text-[#ff4f86] ${script}`}>Pixie Pop</b>
       </span>
       {apps.map((a) => (
         <a key={a.id} href={a.url} className={`gloss grid h-10 min-w-36 flex-1 place-items-center rounded-xl border-[3px] border-white px-3 text-white shadow-[0_2px_0_#e7799d] [text-shadow:0_2px_0_#0003] ${chunky}`} style={{ background: a.bg }}>
@@ -164,8 +164,8 @@ export default function Home() {
           </div>
           <div className="relative flex items-center justify-center pt-2 lg:justify-start">
             <h1 className={`-rotate-6 text-[#ff4f86] [-webkit-text-stroke:4px_#fff] [paint-order:stroke] [text-shadow:0_5px_0_#c2245a,0_8px_10px_#c2245a55] leading-[.85] ${script}`}>
-              <span className="block text-7xl sm:text-[96px]">Lychee</span>
-              <span className="ml-[110px] block text-6xl sm:text-[78px]">Land<small className="text-3xl">.com</small></span>
+              <span className="block text-7xl sm:text-[96px]">Pixie</span>
+              <span className="ml-[120px] block text-7xl sm:text-[92px]">Pop<small className="text-3xl"> ✦</small></span>
             </h1>
             <span ref={perch} aria-hidden className="absolute bottom-[-6px] right-[6%] size-0 lg:right-[2%]" />
           </div>
@@ -210,7 +210,7 @@ export default function Home() {
 
           <div className="flex flex-col items-center gap-4 lg:pt-16">
             <Heart member={member} anchor={heart} />
-            <a href="#/town" className="rounded-full bg-white px-4 py-0.5 font-round text-[#4a90c9] shadow-[0_3px_0_#9cc6e8]">🏠 enter Lychee Town ▶</a>
+            <a href="#/town" className="rounded-full bg-white px-4 py-0.5 font-round text-[#4a90c9] shadow-[0_3px_0_#9cc6e8]">🏠 enter the town ▶</a>
           </div>
 
           <div className="flex flex-col gap-10 lg:gap-6 lg:pt-6">

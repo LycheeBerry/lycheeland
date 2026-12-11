@@ -111,7 +111,7 @@ export default function LoadingScreen({ assets = [], onComplete }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Loading Lychee Land"
+      aria-label="Loading Pixie Pop"
       className={`fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 select-none transition-opacity duration-700 ease-in-out motion-reduce:duration-200 ${
         stage === 'exiting' ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
@@ -145,13 +145,13 @@ export default function LoadingScreen({ assets = [], onComplete }) {
             <span className="inline-block size-3.5 rounded-full border border-white bg-[#ffd166] shadow-sm" />
             <span className="inline-block size-3.5 rounded-full border border-white bg-babyblue shadow-sm" />
           </div>
-          <span className="font-pixel text-xs tracking-wider text-bubblegum uppercase">★ Lychee Land OS ★</span>
+          <span className="font-pixel text-xs tracking-wider text-bubblegum uppercase">★ Pixie Pop OS ★</span>
           <div className="w-12" />
         </div>
 
         {/* Bubbly logo */}
         <h1 className="my-1 font-round text-5xl font-extrabold text-white [-webkit-text-stroke:3px_var(--color-berry)] [paint-order:stroke] [text-shadow:0_5px_0_var(--color-bubblegum)] sm:text-6xl">
-          Lychee Land
+          Pixie Pop
         </h1>
 
         {/* Floating Lychette casting a spell */}
@@ -214,7 +214,7 @@ export default function LoadingScreen({ assets = [], onComplete }) {
               onClick={() => stage === 'ready' && setStage('burst')}
               className="gloss relative cursor-pointer rounded-full border-[3px] border-white bg-gradient-to-b from-[#ffb3d6] to-bubblegum px-8 py-2.5 font-round text-lg font-extrabold text-white shadow-[0_0_0_2px_var(--color-berry),0_6px_20px_rgba(255,105,180,0.6)] [text-shadow:1px_2px_0_#d6337a99] transition-transform duration-200 hover:scale-105 focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#ffd166] active:scale-95 animate-pop motion-safe:[animation:pop-in_0.25s_ease-out,bob_2.4s_ease-in-out_0.25s_infinite] sm:text-xl"
             >
-              Enter Lychee Land ✧
+              Enter Pixie Pop ✧
             </button>
           )}
         </div>

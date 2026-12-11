@@ -18,7 +18,7 @@ export default function Town({ onOpen }) {
         <header className="relative text-center">
           <a href="#/" className="absolute left-4 top-0 rounded-full border-[3px] border-ink bg-white px-3 py-0.5 font-round text-berry shadow-[0_3px_0_#5a3d7a33]">◀ home</a>
           <h1 className="font-round text-6xl font-extrabold leading-none text-white [-webkit-text-stroke:4px_var(--color-berry)] [paint-order:stroke] [text-shadow:0_6px_0_var(--color-bubblegum),0_10px_0_#5a3d7a33] sm:text-7xl">
-            Lychee Land
+            Pixie Pop
           </h1>
           <p className="mt-3 inline-block border-[3px] border-ink bg-lavender px-8 py-0.5 font-pixel text-lg text-white [clip-path:polygon(0_0,100%_0,96%_50%,100%_100%,0_100%,4%_50%)] [text-shadow:2px_2px_0_var(--color-ink)]">
             ✦ welcome to town! ✦

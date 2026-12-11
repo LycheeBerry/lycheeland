@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import LychetteSprite from './LychetteSprite'
 
 const tips = [
-  'Hiii! I’m Lychette, welcome to Lychee Land! ♡',
+  'Hiii! I’m Lychette, welcome to Pixie Pop! ♡',
   'Click a shop to peek inside!',
   'Psst… slide the game menu to see every room ✦',
   'Drag the stickers around, they’re yours to play with!',
@@ -16,7 +16,7 @@ const IDLE_MS = 25000 // no activity for this long and she starts thinking
 
 const GAP = 12 // px kept between Lychette and anything she dodges
 
-// Lychee Land's floating mascot. Pinned bottom-right on every page, bobs gently,
+// Pixie Pop's floating mascot. Pinned bottom-right on every page, bobs gently,
 // and acts like an old portal fairy: waves hello (then lip-syncs her greeting),
 // points at whatever button or game you hover, leaps and casts a spell when tapped
 // (each tap = next tip), and strikes a thinking pose if you go quiet for a while.
@@ -156,7 +156,7 @@ export default function Lychette() {
         onClick={talk}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
-        aria-label="Lychette, the Lychee Land fairy. Tap for a tip!"
+        aria-label="Lychette, the Pixie Pop fairy. Tap for a tip!"
         className="relative block cursor-pointer rounded-full transition-transform hover:scale-105 hover:[--flap:0.3s] active:scale-95 focus-visible:outline-4 focus-visible:outline-[#ffd166]"
       >
         <div className="animate-float drop-shadow-[3px_6px_6px_#5a3d7a55]">

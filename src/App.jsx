@@ -50,9 +50,9 @@ export default function App() {
       <div inert={!entered}>
         {Room ? (
           <main className="mx-auto max-w-5xl px-4 py-8">
-            <a href="#/" className="mb-6 block text-center">
+            <a href="#/town" className="mb-6 block text-center">
               <h1 className="font-round text-5xl font-extrabold text-white [-webkit-text-stroke:3px_var(--color-berry)] [paint-order:stroke] [text-shadow:0_5px_0_var(--color-bubblegum)]">
-                Lychee Land
+                Pixie Pop
               </h1>
             </a>
             <RetroWindow title={playing.title} onClose={() => (location.hash = '#/town')} className="animate-pop">

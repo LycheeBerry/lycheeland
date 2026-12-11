@@ -1,4 +1,4 @@
-// Every game in Lychee Land comes from this list.
+// Every game in Pixie Pop comes from this list.
 // To add a site: copy an entry, give it a unique id, and drop a screenshot in /public/screenshots.
 //
 // color:      card color, one of 'pink' | 'blue' | 'lavender' | 'yellow'
