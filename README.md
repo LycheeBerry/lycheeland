@@ -33,6 +33,12 @@ Pick a room with `room: 'stickers'` or `room: 'dolltopia'`.
 
 Rooms use hash links (`#/play/<id>`), so deep links work on any static host with no rewrite rules.
 
+## Coming soon mode
+
+The live site (Vercel production, built from `main`) shows `src/ComingSoon.jsx`. Every preview build, including
+the `dev` branch, shows the full lobby so you can check work in progress. To launch, set `comingSoon` to `false` in
+`vite.config.js`.
+
 ## Deploy
 
 - **Vercel**: import the repo, it detects Vite automatically.
