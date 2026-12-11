@@ -5,11 +5,17 @@ import BubbleButton from './components/BubbleButton'
 import Screenshot from './components/Screenshot'
 import SparkleCursor from './components/SparkleCursor'
 import Lychette from './components/Lychette'
+import { LYCHETTE_ASSETS } from './components/LychetteSprite'
+import LoadingScreen from './components/LoadingScreen'
 import StickerRoom from './rooms/StickerRoom'
 import Dolltopia from './rooms/Dolltopia'
 import Town from './Town'
 
 const rooms = { stickers: StickerRoom, dolltopia: Dolltopia }
+
+// Images the loading screen waits for. Add project screenshots here as they arrive
+// (import them from src/assets, or use a /public path).
+const PRELOAD = [...LYCHETTE_ASSETS, ...projects.map((p) => p.screenshot).filter(Boolean)]
 
 // Hash routes keep deep links working on any static host: #/play/<id>
 const readRoute = () => getProject(location.hash.match(/^#\/play\/(.+)$/)?.[1])
@@ -17,6 +23,7 @@ const readRoute = () => getProject(location.hash.match(/^#\/play\/(.+)$/)?.[1])
 export default function App() {
   const [playing, setPlaying] = useState(readRoute)
   const [preview, setPreview] = useState(null)
+  const [entered, setEntered] = useState(false)
 
   useEffect(() => {
     const onHash = () => { setPlaying(readRoute()); setPreview(null) }
@@ -28,38 +35,43 @@ export default function App() {
 
   return (
     <>
+      {!entered && <LoadingScreen assets={PRELOAD} onComplete={() => setEntered(true)} />}
       <SparkleCursor />
-      <Lychette />
-      {Room ? (
-        <main className="mx-auto max-w-5xl px-4 py-8">
-          <a href="#/" className="mb-6 block text-center">
-            <h1 className="font-round text-5xl font-extrabold text-white [-webkit-text-stroke:3px_var(--color-berry)] [paint-order:stroke] [text-shadow:0_5px_0_var(--color-bubblegum)]">
-              Lychee Land
-            </h1>
-          </a>
-          <RetroWindow title={playing.title} onClose={() => (location.hash = '#/')} className="animate-pop">
-            <Room project={playing} />
-          </RetroWindow>
-        </main>
-      ) : (
-        <Town onOpen={setPreview} />
-      )}
-
-      {preview && (
-        <div className="fixed inset-0 z-40 grid place-items-center bg-ink/30 p-4" onClick={() => setPreview(null)}>
-          <div className="w-full max-w-md animate-pop" onClick={(e) => e.stopPropagation()}>
-            <RetroWindow title={preview.title} onClose={() => setPreview(null)}>
-              <Screenshot project={preview} />
-              <p className="my-4">{preview.blurb}</p>
-              <div className="text-center">
-                <BubbleButton color={preview.color} href={`#/play/${preview.id}`}>
-                  ▶ Play
-                </BubbleButton>
-              </div>
+      {/* Lychette flies to her corner and waves hello once you've entered */}
+      {entered && <Lychette />}
+      {/* The town loads underneath the loader but can't be tabbed into until you enter */}
+      <div inert={!entered}>
+        {Room ? (
+          <main className="mx-auto max-w-5xl px-4 py-8">
+            <a href="#/" className="mb-6 block text-center">
+              <h1 className="font-round text-5xl font-extrabold text-white [-webkit-text-stroke:3px_var(--color-berry)] [paint-order:stroke] [text-shadow:0_5px_0_var(--color-bubblegum)]">
+                Lychee Land
+              </h1>
+            </a>
+            <RetroWindow title={playing.title} onClose={() => (location.hash = '#/')} className="animate-pop">
+              <Room project={playing} />
             </RetroWindow>
+          </main>
+        ) : (
+          <Town onOpen={setPreview} />
+        )}
+
+        {preview && (
+          <div className="fixed inset-0 z-40 grid place-items-center bg-ink/30 p-4" onClick={() => setPreview(null)}>
+            <div className="w-full max-w-md animate-pop" onClick={(e) => e.stopPropagation()}>
+              <RetroWindow title={preview.title} onClose={() => setPreview(null)}>
+                <Screenshot project={preview} />
+                <p className="my-4">{preview.blurb}</p>
+                <div className="text-center">
+                  <BubbleButton color={preview.color} href={`#/play/${preview.id}`}>
+                    ▶ Play
+                  </BubbleButton>
+                </div>
+              </RetroWindow>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </>
   )
 }

@@ -16,6 +16,11 @@ const sparkles = [
 
 export const POSES = ['wave', 'magic', 'leap', 'excited', 'point', 'think']
 
+// Every image Lychette uses, so the loading screen can preload her.
+export const LYCHETTE_ASSETS = [
+  'wing-left', 'wing-right', 'hair', 'body', 'face', 'face-talk', 'face-blink', ...POSES.map((p) => `pose-${p}`),
+].map(src)
+
 export default function LychetteSprite({ pose, talking, className = '' }) {
   const fade = (on) => `transition-opacity duration-200 ${on ? 'opacity-100' : 'opacity-0'}`
   return (
