@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bubblegum: #ff8fc1;
+  --color-blush: #ffd6e8;
+  --color-babyblue: #a9dcff;
+  --color-sky: #d9f0ff;
+  --color-lavender: #c9b6ff;
+  --color-lilac: #ece4ff;
+  --color-berry: #d6337a;
+  --color-ink: #5a3d7a;
+  --font-pixel: "Pixelify Sans", monospace;
+  --font-cute: "Fredoka", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-cute text-ink min-h-screen;
+    background:
+      radial-gradient(circle at 20% 20%, #fff 0 2px, transparent 3px) 0 0 / 48px 48px,
+      radial-gradient(circle at 70% 60%, #fff8 0 1.5px, transparent 2.5px) 0 0 / 36px 36px,
+      linear-gradient(160deg, var(--color-blush), var(--color-lilac) 50%, var(--color-sky));
+    background-attachment: fixed;
+  }
+}
+
+/* chunky pixel outline built from stacked box-shadows */
+@utility pixel-border {
+  box-shadow:
+    0 -4px 0 0 var(--color-ink), 0 4px 0 0 var(--color-ink),
+    -4px 0 0 0 var(--color-ink), 4px 0 0 0 var(--color-ink),
+    6px 8px 0 0 #5a3d7a33;
+}
+
+/* glossy highlight sitting on top of bubble buttons and tiles */
+@utility gloss {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 3px 8% 55% 8%;
+    border-radius: 999px;
+    background: linear-gradient(#fffc, #fff0);
+    pointer-events: none;
+  }
+}
+
+@keyframes twinkle {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+  100% { opacity: 0; transform: translate(-50%, 20px) scale(0.2) rotate(180deg); }
+}
+@keyframes bob {
+  50% { transform: translateY(-6px); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.85); }
+}
+.animate-bob { animation: bob 2.4s ease-in-out infinite; }
+.animate-pop { animation: pop-in 0.18s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bob, .animate-pop { animation: none; }
+}
