@@ -63,11 +63,44 @@
 @keyframes float-shadow {
   50% { transform: translateX(-50%) scale(0.75); opacity: 0.6; }
 }
+/* Lychette's puppet layers */
+@keyframes flutter-l {
+  50% { transform: perspective(400px) rotateY(55deg) rotateZ(4deg); }
+}
+@keyframes flutter-r {
+  50% { transform: perspective(400px) rotateY(-55deg) rotateZ(-4deg); }
+}
+@keyframes head-sway {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-2.5deg); }
+  70% { transform: rotate(2deg); }
+}
+@keyframes blink {
+  0%, 93%, 100% { opacity: 0; }
+  94.5%, 97.5% { opacity: 1; }
+}
+@keyframes leap {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(4%) scale(1.04, 0.94); }
+  55% { transform: translateY(-14%) rotate(-4deg); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); }
+  50% { opacity: 1; transform: scale(1.2) rotate(90deg); }
+}
+.animate-flutter-left { animation: flutter-l var(--flap, 0.6s) ease-in-out infinite; }
+.animate-flutter-right { animation: flutter-r var(--flap, 0.6s) ease-in-out infinite 0.06s; }
+.animate-head-sway { animation: head-sway 5s ease-in-out infinite; }
+.animate-blink { animation: blink 4.2s linear infinite 1.5s; opacity: 0; }
+.animate-leap { animation: leap 0.65s cubic-bezier(.3, 0, .3, 1); }
+.animate-sparkle { animation: sparkle 1.1s ease-in-out infinite; }
 .animate-bob { animation: bob 2.4s ease-in-out infinite; }
 .animate-float { animation: float 3.6s ease-in-out infinite; }
 .animate-float-shadow { animation: float-shadow 3.6s ease-in-out infinite; }
 .animate-pop { animation: pop-in 0.18s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-bob, .animate-pop, .animate-float, .animate-float-shadow { animation: none; }
+  .animate-bob, .animate-pop, .animate-float, .animate-float-shadow,
+  .animate-flutter-left, .animate-flutter-right, .animate-head-sway, .animate-leap, .animate-sparkle { animation: none; }
 }

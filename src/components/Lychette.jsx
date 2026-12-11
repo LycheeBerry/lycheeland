@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import LychetteSprite from './LychetteSprite'
 
 const tips = [
   'Hiii! I’m Lychette, welcome to Lychee Land! ♡',
@@ -20,6 +21,8 @@ export default function Lychette() {
   const [tip, setTip] = useState(0)
   const [open, setOpen] = useState(true) // greet on arrival
   const [hover, setHover] = useState(false)
+  const [act, setAct] = useState('wave') // pose being acted out; null = idle puppet. Waves hello on arrival.
+  const [taps, setTaps] = useState(0)
   const [dodge, setDodge] = useState({ lift: 0, tucked: false })
   const box = useRef(null)
   const dodgeRef = useRef(dodge)
@@ -69,9 +72,23 @@ export default function Lychette() {
   }, [])
 
   const talk = () => {
-    setTip((t) => (open || hover ? (t + 1) % tips.length : t))
+    setTip((t) => (t + 1) % tips.length || 1) // tip 0 is the hello, so skip it after the first time
     setOpen(true)
+    setTaps((n) => n + 1)
   }
+
+  // Wave hello on arrival; each tap = a little leap, then the wand comes out while she gives a tip.
+  useEffect(() => {
+    if (!taps) {
+      const t = setTimeout(() => setAct(null), 2600)
+      return () => clearTimeout(t)
+    }
+    setAct('leap')
+    const a = setTimeout(() => setAct('magic'), 650)
+    const b = setTimeout(() => setAct(null), 3400)
+    return () => { clearTimeout(a); clearTimeout(b) }
+  }, [taps])
+  const pose = act || (hover ? 'wave' : null)
   const showBubble = (open || hover) && !dodge.tucked
 
   return (
@@ -83,7 +100,7 @@ export default function Lychette() {
       {showBubble && (
         <p
           role="status"
-          className="absolute bottom-[78%] right-[70%] w-44 animate-pop lg:w-60 rounded-2xl border-[3px] border-ink bg-[#ffe3ef] px-3 py-2 font-round text-sm leading-snug shadow-[4px_5px_0_#5a3d7a33] sm:w-52 sm:text-base"
+          className="absolute bottom-[101%] right-[30%] w-44 animate-pop lg:w-60 rounded-2xl border-[3px] border-ink bg-[#ffe3ef] px-3 py-2 font-round text-sm leading-snug shadow-[4px_5px_0_#5a3d7a33] sm:w-52 sm:text-base"
         >
           {tips[tip]}
           {/* little tail pointing at her */}
@@ -96,16 +113,11 @@ export default function Lychette() {
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         aria-label="Lychette, the Lychee Land fairy. Tap for a tip!"
-        className="relative block cursor-pointer rounded-full transition-transform hover:scale-105 active:scale-95 focus-visible:outline-4 focus-visible:outline-[#ffd166]"
+        className="relative block cursor-pointer rounded-full transition-transform hover:scale-105 hover:[--flap:0.3s] active:scale-95 focus-visible:outline-4 focus-visible:outline-[#ffd166]"
       >
-        <img
-          src="/lychette.webp"
-          alt=""
-          width="345"
-          height="640"
-          draggable="false"
-          className="animate-float w-[78px] select-none drop-shadow-[3px_6px_6px_#5a3d7a55] sm:w-[96px] lg:w-[124px]"
-        />
+        <div className="animate-float drop-shadow-[3px_6px_6px_#5a3d7a55]">
+          <LychetteSprite pose={pose} className="w-[104px] sm:w-[128px] lg:w-[166px]" />
+        </div>
         <span aria-hidden className="animate-float-shadow absolute -bottom-1 left-1/2 h-2 w-3/5 -translate-x-1/2 rounded-[50%] bg-ink/25 blur-[2px]" />
       </button>
     </div>
