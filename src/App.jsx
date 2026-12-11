@@ -10,6 +10,8 @@ import LoadingScreen from './components/LoadingScreen'
 import StickerRoom from './rooms/StickerRoom'
 import Dolltopia from './rooms/Dolltopia'
 import Town from './Town'
+import Home from './Home'
+import FlipPhone from './components/FlipPhone'
 
 const rooms = { stickers: StickerRoom, dolltopia: Dolltopia }
 
@@ -19,14 +21,17 @@ const PRELOAD = [...LYCHETTE_ASSETS, ...projects.map((p) => p.screenshot).filter
 
 // Hash routes keep deep links working on any static host: #/play/<id>
 const readRoute = () => getProject(location.hash.match(/^#\/play\/(.+)$/)?.[1])
+// '#/town' = the street of shops; anything else that isn't a room = the home page
+const readPage = () => (location.hash === '#/town' ? 'town' : 'home')
 
 export default function App() {
   const [playing, setPlaying] = useState(readRoute)
   const [preview, setPreview] = useState(null)
   const [entered, setEntered] = useState(false)
+  const [page, setPage] = useState(readPage)
 
   useEffect(() => {
-    const onHash = () => { setPlaying(readRoute()); setPreview(null) }
+    const onHash = () => { setPlaying(readRoute()); setPage(readPage()); setPreview(null); window.scrollTo(0, 0) }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
@@ -37,8 +42,10 @@ export default function App() {
     <>
       {!entered && <LoadingScreen assets={PRELOAD} onComplete={() => setEntered(true)} />}
       <SparkleCursor />
-      {/* Lychette flies to her corner and waves hello once you've entered */}
-      {entered && <Lychette />}
+      {/* Lychette flies to her corner and waves hello once you've entered. The home page has its own perched Lychette. */}
+      {entered && (Room || page === 'town') && <Lychette />}
+      {/* The pocket pixie's flip phone is docked on every page (home places its own) */}
+      {entered && (Room || page === 'town') && <FlipPhone className="fixed bottom-3 left-3 z-30 origin-bottom-left max-sm:scale-75" />}
       {/* The town loads underneath the loader but can't be tabbed into until you enter */}
       <div inert={!entered}>
         {Room ? (
@@ -48,12 +55,14 @@ export default function App() {
                 Lychee Land
               </h1>
             </a>
-            <RetroWindow title={playing.title} onClose={() => (location.hash = '#/')} className="animate-pop">
+            <RetroWindow title={playing.title} onClose={() => (location.hash = '#/town')} className="animate-pop">
               <Room project={playing} />
             </RetroWindow>
           </main>
-        ) : (
+        ) : page === 'town' ? (
           <Town onOpen={setPreview} />
+        ) : (
+          <Home />
         )}
 
         {preview && (

@@ -16,6 +16,7 @@ export default function Town({ onOpen }) {
         <Cloud className="right-[10%] top-28 w-40" />
         <Cloud className="left-[46%] top-52 w-24 scale-75" />
         <header className="relative text-center">
+          <a href="#/" className="absolute left-4 top-0 rounded-full border-[3px] border-ink bg-white px-3 py-0.5 font-round text-berry shadow-[0_3px_0_#5a3d7a33]">◀ home</a>
           <h1 className="font-round text-6xl font-extrabold leading-none text-white [-webkit-text-stroke:4px_var(--color-berry)] [paint-order:stroke] [text-shadow:0_6px_0_var(--color-bubblegum),0_10px_0_#5a3d7a33] sm:text-7xl">
             Lychee Land
           </h1>
