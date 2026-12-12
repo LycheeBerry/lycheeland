@@ -1,4 +1,4 @@
-# Lychee Land ✦
+# Pixie Pop ✦
 
 Leeann's portfolio, built as an early-2000s girls' game portal. Visitors pick a game tile in the lobby,
 see a preview window, press **Play** to enter a little interactive room, and click the room's hotspot to
@@ -44,4 +44,4 @@ the `dev` branch, shows the full lobby so you can check work in progress. To lau
 - **Vercel**: import the repo, it detects Vite automatically.
 - **Netlify**: import the repo, `netlify.toml` sets the build command and `dist` folder.
 
-Then add the custom domain (for example `lycheeland.com`) in the host's domain settings.
+Then add the custom domain (for example `pixiepop.studio`) in the host's domain settings.
