@@ -157,12 +157,9 @@ export default function Lychette() {
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         aria-label="Lychette, the Lychee Land fairy. Tap for a tip!"
-        className="relative block cursor-pointer rounded-full transition-transform hover:scale-105 hover:[--flap:0.3s] active:scale-95 focus-visible:outline-4 focus-visible:outline-[#ffd166]"
+        className="relative block cursor-pointer rounded-full transition-transform hover:scale-105 active:scale-95 focus-visible:outline-4 focus-visible:outline-[#ffd166]"
       >
-        <div className="animate-float drop-shadow-[3px_6px_6px_#5a3d7a55]">
-          <LychetteSprite pose={pose} talking={talking && !pose} className="w-[104px] sm:w-[128px] lg:w-[166px]" />
-        </div>
-        <span aria-hidden className="animate-float-shadow absolute -bottom-1 left-1/2 h-2 w-3/5 -translate-x-1/2 rounded-[50%] bg-ink/25 blur-[2px]" />
+        <LychetteSprite pose={pose} talking={talking && !pose} excited={hover} className="w-[104px] sm:w-[128px] lg:w-[166px]" />
       </button>
     </div>
   )
