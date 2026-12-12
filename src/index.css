@@ -109,6 +109,22 @@
 @keyframes tile-bounce { to { transform: translateY(-5px) scale(1.12) rotate(6deg); } }
 @keyframes tile-load { from { width: 0; } to { width: 100%; } }
 
+/* home page intro: blocks slap on like stickers, logo goes "pop!" */
+@keyframes sticker-in {
+  0% { opacity: 0; transform: scale(0.55) rotate(-7deg); }
+  55% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+  80% { transform: scale(0.97) rotate(-0.5deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pop-word {
+  0% { opacity: 0; transform: scale(0.2) rotate(-20deg); }
+  25% { opacity: 1; transform: scale(1.25) rotate(8deg); }
+  40%, 75% { opacity: 1; transform: scale(1) rotate(8deg); }
+  100% { opacity: 0; transform: scale(0.8) translateY(-10px) rotate(8deg); }
+}
+.animate-sticker-in { animation: sticker-in 0.45s cubic-bezier(.3, 1.3, .5, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.animate-pop-word { animation: pop-word 1.3s ease-out both; }
+
 /* sparkle burst (home page login) */
 @keyframes burst {
   0% { opacity: 1; transform: rotate(var(--deg)) translateY(-20px) scale(0.6); }
@@ -119,5 +135,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-bob, .animate-pop, .animate-float, .animate-float-shadow,
-  .animate-flutter-left, .animate-flutter-right, .animate-head-sway, .animate-leap, .animate-sparkle, .animate-burst { animation: none; }
+  .animate-flutter-left, .animate-flutter-right, .animate-head-sway, .animate-leap, .animate-sparkle, .animate-burst,
+  .animate-sticker-in { animation: none; }
+  .animate-pop-word { display: none; }
 }
