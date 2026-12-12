@@ -105,7 +105,19 @@
 .animate-float-shadow { animation: float-shadow 3.6s ease-in-out infinite; }
 .animate-pop { animation: pop-in 0.18s ease-out; }
 
+/* app carousel tile pop-up */
+@keyframes tile-bounce { to { transform: translateY(-5px) scale(1.12) rotate(6deg); } }
+@keyframes tile-load { from { width: 0; } to { width: 100%; } }
+
+/* sparkle burst (home page login) */
+@keyframes burst {
+  0% { opacity: 1; transform: rotate(var(--deg)) translateY(-20px) scale(0.6); }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--deg)) translateY(-170px) scale(1.4); }
+}
+.animate-burst { animation: burst 0.7s ease-out forwards; }
+
 @media (prefers-reduced-motion: reduce) {
   .animate-bob, .animate-pop, .animate-float, .animate-float-shadow,
-  .animate-flutter-left, .animate-flutter-right, .animate-head-sway, .animate-leap, .animate-sparkle { animation: none; }
+  .animate-flutter-left, .animate-flutter-right, .animate-head-sway, .animate-leap, .animate-sparkle, .animate-burst { animation: none; }
 }
