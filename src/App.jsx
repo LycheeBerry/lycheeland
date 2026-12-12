@@ -4,6 +4,7 @@ import RetroWindow from './components/RetroWindow'
 import BubbleButton from './components/BubbleButton'
 import Screenshot from './components/Screenshot'
 import SparkleCursor from './components/SparkleCursor'
+import Lychette from './components/Lychette'
 import StickerRoom from './rooms/StickerRoom'
 import Dolltopia from './rooms/Dolltopia'
 import Town from './Town'
@@ -28,6 +29,7 @@ export default function App() {
   return (
     <>
       <SparkleCursor />
+      <Lychette />
       {Room ? (
         <main className="mx-auto max-w-5xl px-4 py-8">
           <a href="#/" className="mb-6 block text-center">

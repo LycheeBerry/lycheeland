@@ -18,7 +18,7 @@ export default function GameSlider({ projects, onOpen }) {
   )
 
   return (
-    <nav aria-label="All games" className="relative mx-auto w-full max-w-4xl pt-4">
+    <nav aria-label="All games" data-mascot-avoid className="relative mx-auto w-full max-w-4xl pt-4">
       <span className="absolute left-1/2 top-0 z-10 -translate-x-1/2 rounded-lg border-[3px] border-ink bg-[#ffd166] px-3 font-pixel">✦ all games ✦</span>
       <div className="flex items-center gap-2 rounded-full border-4 border-ink bg-gradient-to-b from-white to-lilac px-3 py-2 shadow-[0_6px_0_#5a3d7a33,inset_0_-8px_0_#c9b6ff66] sm:gap-3">
         <Arrow dir={-1} />
