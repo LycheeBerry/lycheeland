@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 
 const LAUNCH_MS = 1400 // how long the little pop-up plays before the page opens
 const COPIES = 3 // the list is drawn 3 times; we stay in the middle copy so it loops with no pause
+const TILE = 140 // tile width incl. its white divider; the box is sized so both ends cut a tile exactly in half
+const ARROW = 40 // heart arrow button width
+const GAP = 6
 
 // Placeholder "snippet" of an app until Leeann draws the real one (set `snippet: '/snippets/x.png'`).
 function Snippet({ app }) {
@@ -45,7 +48,7 @@ function HeartArrow({ dir, onClick }) {
       type="button"
       onClick={onClick}
       aria-label={dir < 0 ? 'Scroll games left' : 'Scroll games right'}
-      className="shrink-0 cursor-pointer rounded-full p-0.5 transition-transform hover:scale-110 active:scale-95 focus-visible:outline-3 focus-visible:outline-[#ffd166]"
+      className="w-10 shrink-0 cursor-pointer rounded-full p-0.5 transition-transform hover:scale-110 active:scale-95 focus-visible:outline-3 focus-visible:outline-[#ffd166]"
     >
       <svg viewBox="0 0 40 36" className={`h-8 w-9 drop-shadow-[0_2px_0_#b01f55] ${dir < 0 ? 'rotate-90' : '-rotate-90'}`} aria-hidden>
         <defs>
@@ -62,7 +65,23 @@ function HeartArrow({ dir, onClick }) {
 // heart arrows outside the box, swipe on touch. Loops forever with no jump back to the start.
 export default function AppCarousel({ apps, label }) {
   const track = useRef(null)
+  const nav = useRef(null)
   const [opening, setOpening] = useState(null)
+  const [full, setFull] = useState(3) // whole tiles visible between the two half tiles
+
+  // Fit as many whole tiles as the bar allows, plus a half tile on each end, so both ends match.
+  useEffect(() => {
+    const el = nav.current
+    if (!el) return
+    const fit = () => {
+      const room = el.clientWidth - 2 * (ARROW + GAP) - 6
+      setFull(Math.max(1, Math.floor(room / TILE) - 1))
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   const loop = Array.from({ length: COPIES }, (_, c) => apps.map((a) => ({ ...a, key: `${c}-${a.id}`, clone: c !== 1 }))).flat()
 
   // Keep the view inside the middle copy: when it drifts into a side copy, hop by one copy width (invisible).
@@ -70,7 +89,7 @@ export default function AppCarousel({ apps, label }) {
     const el = track.current
     if (!el) return
     const copy = () => el.scrollWidth / COPIES
-    el.scrollLeft = copy()
+    el.scrollLeft = copy() - TILE / 2
     let t
     const recenter = () => {
       const w = copy()
@@ -84,8 +103,7 @@ export default function AppCarousel({ apps, label }) {
 
   const scroll = (dir) => {
     const el = track.current
-    const step = el?.firstElementChild?.offsetWidth || 140
-    el?.scrollBy({ left: dir * step, behavior: 'smooth' })
+    el?.scrollBy({ left: dir * TILE, behavior: 'smooth' })
   }
 
   const open = (e, app) => {
@@ -99,11 +117,12 @@ export default function AppCarousel({ apps, label }) {
   }
 
   return (
-    <nav aria-label={label} className="flex min-w-0 flex-1 items-center gap-1.5">
+    <nav ref={nav} aria-label={label} className="flex min-w-0 flex-1 items-center justify-center gap-1.5">
       <HeartArrow dir={-1} onClick={() => scroll(-1)} />
-      <div className="min-w-0 flex-1 rounded-xl bg-[#e0306a] p-[3px] shadow-[inset_0_2px_0_#fff6,0_3px_0_#b01f55]">
+      <div className="shrink-0 rounded-xl bg-[#e0306a] p-[3px] shadow-[inset_0_2px_0_#fff6,0_3px_0_#b01f55]">
         <div
           ref={track}
+          style={{ width: (full + 1) * TILE, scrollPaddingInline: TILE / 2 }}
           className="flex snap-x snap-mandatory overflow-x-auto rounded-lg bg-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           onKeyDown={(e) => { if (e.key === 'ArrowRight') scroll(1); if (e.key === 'ArrowLeft') scroll(-1) }}
         >
@@ -116,7 +135,7 @@ export default function AppCarousel({ apps, label }) {
               aria-hidden={a.clone || undefined}
               tabIndex={a.clone ? -1 : undefined}
               aria-busy={opening === a.key}
-              className="gloss relative block h-[52px] w-[140px] shrink-0 snap-start overflow-hidden border-r-2 border-white hover:brightness-110 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-[#ffd166]"
+              className="gloss relative block h-[52px] w-[140px] shrink-0 box-border snap-start overflow-hidden border-r-2 border-white hover:brightness-110 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-[#ffd166]"
             >
               <Snippet app={a} />
               {opening === a.key && <Launching app={a} />}
