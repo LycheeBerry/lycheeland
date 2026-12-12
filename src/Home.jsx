@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import AboutIntro from './components/AboutIntro'
 import LychetteSprite from './components/LychetteSprite'
 import FlipPhone from './components/FlipPhone'
 import AppCarousel from './components/AppCarousel'
@@ -57,7 +58,7 @@ function GoButton({ label }) {
   )
 }
 
-function Login({ onLogin }) {
+function Login({ onLogin, onAbout }) {
   const member = useMember()
   const [nick, setNick] = useState('')
   const field = 'w-full min-w-0 rounded-lg border-2 border-[#c2245a] bg-white px-2 py-0.5 text-base text-ink'
@@ -69,6 +70,7 @@ function Login({ onLogin }) {
         <p className="mt-1">Lychette saved your spot ✦<br />Your pocket pixie texted you ✉</p>
         <p className="mt-3 inline-block rounded-xl bg-white px-3 py-1 font-pixel text-lg text-ink shadow-[0_3px_0_#c2245a]">✦ {member.points} points</p>
         <button type="button" onClick={logOut} className="ml-3 cursor-pointer text-sm underline">log out</button>
+        {onAbout && <button type="button" onClick={onAbout} className="ml-3 cursor-pointer text-sm underline">about Leeann ♡</button>}
       </div>
     )
 
@@ -149,8 +151,18 @@ function Heart({ member, anchor }) {
   )
 }
 
+const ABOUT_SEEN = 'pixiepop:about-seen' // per visit (session), so guests see it each time they come back
+
 export default function Home() {
   const member = useMember()
+  // About Leeann greets guests (every visit) and brand-new members first; returning members open it from the link.
+  const [about, setAbout] = useState(() => {
+    try { return !member.nick && !sessionStorage.getItem(ABOUT_SEEN) } catch { return !member.nick }
+  })
+  const closeAbout = useCallback(() => {
+    try { sessionStorage.setItem(ABOUT_SEEN, '1') } catch { /* private mode */ }
+    setAbout(false)
+  }, [])
   const page = useRef(null)
   const perch = useRef(null)
   const heart = useRef(null)
@@ -177,6 +189,7 @@ export default function Home() {
   }, [member.nick])
 
   const onLogin = (earned) => {
+    if (earned >= 10) setAbout(true) // just joined: show the About intro first
     setPose('leap')
     setBurst((b) => b + 1)
     setSaid((n) => n + 1)
@@ -193,6 +206,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[repeating-linear-gradient(135deg,#ffc4da_0_22px,#ffd3e4_22px_44px)] px-3 py-4 sm:px-5">
+      {about && <AboutIntro onClose={closeAbout} />}
       <AppBar />
       <main ref={page} className="relative mx-auto max-w-[1100px] overflow-hidden rounded-[22px] border-4 border-ink bg-gradient-to-br from-[#ff8fae] via-[#ffb3c8] to-[#ffe2ec] pb-6">
         <div aria-hidden className="pointer-events-none absolute left-[40%] top-[-120px] h-[420px] w-[520px] bg-[radial-gradient(#fff9,#fff0_65%)]" />
@@ -200,7 +214,7 @@ export default function Home() {
         {/* top: login corner, logo, phone */}
         <div className="relative grid grid-cols-1 gap-4 lg:grid-cols-[360px_1fr_150px]">
           <div className="relative bg-[radial-gradient(circle_at_0_0,#ff6f97_0_70%,transparent_71%)] px-5 pb-6 pt-4 max-lg:bg-[#ff6f97] max-lg:rounded-b-[30px] lg:min-h-[260px]">
-            <Login onLogin={onLogin} />
+            <Login onLogin={onLogin} onAbout={() => setAbout(true)} />
           </div>
           <div className="relative flex items-center justify-center pt-2 lg:justify-start">
             <h1 className={`-rotate-6 text-[#ff4f86] [-webkit-text-stroke:4px_#fff] [paint-order:stroke] [text-shadow:0_5px_0_#c2245a,0_8px_10px_#c2245a55] leading-[.85] ${script}`}>
@@ -281,7 +295,7 @@ export default function Home() {
         </div>
       </main>
       <p className="mt-3 text-center font-round text-sm text-[#c2245a]">
-        💌 <a href="mailto:hello@example.com" className="underline">Mail Lychette</a> (contact &amp; commissions) · 📄 <a href="#" className="underline">Plain résumé view</a> · 📖 <a href="#" className="underline">Sign the guestbook</a> · © 2026 Leeann
+        💌 <a href="mailto:hello@example.com" className="underline">Mail Lychette</a> (contact &amp; commissions) · 💗 <button type="button" onClick={() => setAbout(true)} className="cursor-pointer underline">About Leeann</button> · 📄 <a href="#" className="underline">Plain résumé view</a> · 📖 <a href="#" className="underline">Sign the guestbook</a> · © 2026 Leeann
       </p>
       <FlipPhone className="fixed bottom-3 left-3 z-30 origin-bottom-left max-sm:scale-75 lg:hidden" />
     </div>

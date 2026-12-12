@@ -124,3 +124,28 @@
   .animate-bob, .animate-pop, .animate-float, .animate-float-shadow,
   .animate-flutter-left, .animate-flutter-right, .animate-head-sway, .animate-leap, .animate-sparkle, .animate-burst { animation: none; }
 }
+
+/* About Leeann intro: sticker cut-outs + lace card edge */
+.sticker-outline {
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 5px 4px #0003);
+}
+.cut-in {
+  transform: rotate(var(--r, 0deg));
+  animation: cut-in 0.45s cubic-bezier(.3, 1.7, .5, 1) both, cut-wiggle 1.6s ease-in-out infinite alternate;
+}
+@keyframes cut-in {
+  from { transform: rotate(var(--r, 0deg)) scale(0); opacity: 0; }
+}
+@keyframes cut-wiggle {
+  to { translate: 0 -4px; rotate: 3deg; }
+}
+.lace-edge {
+  padding: 12px;
+  background: radial-gradient(circle, #fff 0 9px, transparent 10px) 0 0 / 24px 24px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  filter: drop-shadow(0 4px 0 #f3a6c0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cut-in { animation: none; }
+}
