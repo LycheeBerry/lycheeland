@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react'
-import { projects, getProject } from './data/projects'
+import { getProject } from './data/projects'
 import RetroWindow from './components/RetroWindow'
 import BubbleButton from './components/BubbleButton'
 import Screenshot from './components/Screenshot'
 import SparkleCursor from './components/SparkleCursor'
 import Lychette from './components/Lychette'
-import { LYCHETTE_ASSETS } from './components/LychetteSprite'
-import LoadingScreen from './components/LoadingScreen'
 import StickerRoom from './rooms/StickerRoom'
 import Dolltopia from './rooms/Dolltopia'
 import Town from './Town'
@@ -14,10 +12,6 @@ import Home from './Home'
 import FlipPhone from './components/FlipPhone'
 
 const rooms = { stickers: StickerRoom, dolltopia: Dolltopia }
-
-// Images the loading screen waits for. Add project screenshots here as they arrive
-// (import them from src/assets, or use a /public path).
-const PRELOAD = [...LYCHETTE_ASSETS, ...projects.map((p) => p.screenshot).filter(Boolean)]
 
 // Hash routes keep deep links working on any static host: #/play/<id>
 const readRoute = () => getProject(location.hash.match(/^#\/play\/(.+)$/)?.[1])
@@ -27,7 +21,6 @@ const readPage = () => (location.hash === '#/town' ? 'town' : 'home')
 export default function App() {
   const [playing, setPlaying] = useState(readRoute)
   const [preview, setPreview] = useState(null)
-  const [entered, setEntered] = useState(false)
   const [page, setPage] = useState(readPage)
 
   useEffect(() => {
@@ -40,14 +33,12 @@ export default function App() {
 
   return (
     <>
-      {!entered && <LoadingScreen assets={PRELOAD} onComplete={() => setEntered(true)} />}
       <SparkleCursor />
-      {/* Lychette flies to her corner and waves hello once you've entered. The home page has its own perched Lychette. */}
-      {entered && (Room || page === 'town') && <Lychette />}
+      {/* Lychette waves hello from her corner. The home page has its own perched Lychette. */}
+      {(Room || page === 'town') && <Lychette />}
       {/* The pocket pixie's flip phone is docked on every page (home places its own) */}
-      {entered && (Room || page === 'town') && <FlipPhone className="fixed bottom-3 left-3 z-30 origin-bottom-left max-sm:scale-75" />}
-      {/* The town loads underneath the loader but can't be tabbed into until you enter */}
-      <div inert={!entered}>
+      {(Room || page === 'town') && <FlipPhone className="fixed bottom-3 left-3 z-30 origin-bottom-left max-sm:scale-75" />}
+      <div>
         {Room ? (
           <main className="mx-auto max-w-5xl px-4 py-8">
             <a href="#/town" className="mb-6 block text-center">
