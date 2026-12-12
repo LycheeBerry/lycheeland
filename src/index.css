@@ -105,6 +105,10 @@
 .animate-float-shadow { animation: float-shadow 3.6s ease-in-out infinite; }
 .animate-pop { animation: pop-in 0.18s ease-out; }
 
+/* app carousel tile pop-up */
+@keyframes tile-bounce { to { transform: translateY(-5px) scale(1.12) rotate(6deg); } }
+@keyframes tile-load { from { width: 0; } to { width: 100%; } }
+
 /* sparkle burst (home page login) */
 @keyframes burst {
   0% { opacity: 1; transform: rotate(var(--deg)) translateY(-20px) scale(0.6); }

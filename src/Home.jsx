@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import LychetteSprite from './components/LychetteSprite'
 import FlipPhone from './components/FlipPhone'
+import AppCarousel from './components/AppCarousel'
 import { apps, hotPicks, faves, freebies } from './data/home'
 import { useMember, logIn, logOut } from './data/member'
 
@@ -29,16 +30,12 @@ const Panel = ({ title, className = '', children }) => (
 
 function AppBar() {
   return (
-    <nav aria-label="Leeann's apps" className="mx-auto mb-3 flex max-w-[1100px] items-center gap-2 overflow-x-auto rounded-2xl border-4 border-white bg-white px-3 py-1.5 shadow-[0_4px_0_#e7799d] [scrollbar-width:none]">
-      <span className="mr-1 shrink-0 font-pixel text-xs leading-tight text-berry">
-        play my apps at<b className={`block text-xl font-normal text-[#ff4f86] ${script}`}>Pixie Pop</b>
+    <div className="mx-auto mb-3 flex max-w-[1100px] items-center gap-3 rounded-2xl border-4 border-white bg-white px-3 py-1.5 shadow-[0_4px_0_#e7799d]">
+      <span className="shrink-0 font-pixel text-xs leading-tight text-berry max-sm:hidden">
+        play my games at<b className={`block text-xl font-normal text-[#ff4f86] ${script}`}>Pixie Pop</b>
       </span>
-      {apps.map((a) => (
-        <a key={a.id} href={a.url} className={`gloss grid h-10 min-w-36 flex-1 place-items-center rounded-xl border-[3px] border-white px-3 text-white shadow-[0_2px_0_#e7799d] [text-shadow:0_2px_0_#0003] ${chunky}`} style={{ background: a.bg }}>
-          {a.icon} {a.title}
-        </a>
-      ))}
-    </nav>
+      <AppCarousel apps={apps} label="Leeann's games and apps" />
+    </div>
   )
 }
 

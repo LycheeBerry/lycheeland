@@ -1,6 +1,7 @@
 // Content for the home page. Every entry here is a placeholder: swap in real titles, links and art.
 // Each section has one job (see the concepts board), so nothing repeats:
-//   apps      = finished apps, launched only from the top bar
+//   apps      = finished apps, launched only from the top carousel.
+//               snippet: optional '/snippets/<id>.png' (a 150x68 crop of the app). Without it a placeholder is drawn.
 //   hotPicks  = what Leeann is making right now
 //   faves     = a webring of other artists' sites Leeann admires
 //   freebies  = printable / downloadable goodies made from Leeann's art
@@ -10,6 +11,9 @@ export const apps = [
   { id: 'pattern-studio', title: 'Pattern Studio', icon: '✂️', url: 'https://example.com', bg: 'repeating-linear-gradient(45deg,#b48cff 0 10px,#c9a8ff 10px 20px)' },
   { id: 'mypocketpup', title: 'MyPocketPup', icon: '🐾', url: 'https://example.com', bg: 'linear-gradient(135deg,#7fd38a,#5fb6e8)' },
   { id: 'dolltopia', title: 'Dolltopia', icon: '👗', url: '#/play/likimi', bg: 'linear-gradient(135deg,#ff8fae,#c46cf0)' },
+  { id: 'pixie-garden', title: 'Pixie Garden', icon: '🌷', url: '#/town', bg: 'linear-gradient(135deg,#8fd88a,#c9f0a0)' },
+  { id: 'ringtones', title: 'Ringtone Maker', icon: '🎵', url: '#/town', bg: 'linear-gradient(135deg,#a9dcff,#c9b6ff)' },
+  { id: 'cottage', title: 'Dollhouse', icon: '🏠', url: '#/town', bg: 'linear-gradient(135deg,#ffd166,#ff9ab8)' },
 ]
 
 export const hotPicks = [
