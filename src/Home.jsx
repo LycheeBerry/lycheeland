@@ -40,11 +40,27 @@ function AppBar() {
   )
 }
 
+// Glossy 3D candy button: a rim, a shaded body, a soft top shine and a bounce of light at the bottom.
+function GoButton({ label }) {
+  return (
+    <button
+      type="submit"
+      aria-label={label}
+      className="group relative inline-grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-[linear-gradient(#fff,#ffc2d6_55%,#d9487a)] p-[3px] shadow-[0_3px_0_#a3164a,0_5px_8px_#7a0f3a55] transition-transform hover:scale-110 active:translate-y-0.5 active:shadow-[0_1px_0_#a3164a] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#ffd166]"
+    >
+      <span className="relative grid size-full place-items-center overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_30%,#ff9cc0,#f2457f_55%,#b8185a)] shadow-[inset_0_-4px_6px_#8a0f4277,inset_0_2px_3px_#fff8]">
+        <span aria-hidden className="absolute inset-x-[16%] top-[6%] h-[42%] rounded-[50%] bg-[linear-gradient(#fffffff2,#ffffff1a)]" />
+        <span aria-hidden className="absolute bottom-[8%] left-1/2 h-[14%] w-[44%] -translate-x-1/2 rounded-[50%] bg-[#ffd0e2] opacity-60 blur-[1px]" />
+        <span className="relative mt-0.5 font-['Lilita_One'] text-[15px] leading-none tracking-wide text-white [text-shadow:0_1.5px_0_#9e1350]">GO</span>
+      </span>
+    </button>
+  )
+}
+
 function Login({ onLogin }) {
   const member = useMember()
   const [nick, setNick] = useState('')
   const field = 'w-full min-w-0 rounded-lg border-2 border-[#c2245a] bg-white px-2 py-0.5 text-base text-ink'
-  const go = `inline-grid size-10 shrink-0 cursor-pointer place-items-center rounded-full border-[3px] border-white bg-[radial-gradient(circle_at_35%_30%,#fff_0_8%,#ff9ab8_30%,#e0306a)] text-white shadow-[0_3px_0_#b01f55] ${script}`
 
   if (member.nick)
     return (
@@ -62,7 +78,7 @@ function Login({ onLogin }) {
       onSubmit={(e) => { e.preventDefault(); onLogin(logIn(nick)) }}
     >
       <h2 className={`flex items-center gap-2 text-3xl [text-shadow:2px_2px_0_#c2245a] ${chunky}`}>
-        NEW? Join now! <button type="submit" className={go} aria-label="Join">go</button>
+        NEW? Join now! <GoButton label="Join" />
       </h2>
       <h3 className={`mt-1 text-xl ${chunky}`}>Already a member? Log in!</h3>
       <label className="mt-1.5 flex items-center gap-2 font-['Caveat'] text-[22px]">
@@ -70,7 +86,7 @@ function Login({ onLogin }) {
       </label>
       <label className="mt-1.5 flex items-center gap-2 font-['Caveat'] text-[22px]">
         Password: <input className={field} type="password" placeholder="••••••••" autoComplete="current-password" />
-        <button type="submit" className={go} aria-label="Log in">go</button>
+        <GoButton label="Log in" />
       </label>
       <p className="mt-2 text-[11px] opacity-90">preview: any nickname works, nothing leaves your browser</p>
       <a href="#/town" className="mt-2 inline-block rounded-full bg-white px-3 py-0.5 font-round text-sm text-[#e0306a] shadow-[0_2px_0_#c2245a]">✦ just peeking? play as a guest ✦</a>
@@ -78,7 +94,7 @@ function Login({ onLogin }) {
   )
 }
 
-// The points badge: a gold heart locket on a little chain. Lychette perches on top after you log in.
+// The points badge: a gold heart locket with its hoop fixed on top. Lychette perches on top after you log in.
 const HEART = 'M125 222C40 160 6 120 8 70 10 30 40 8 72 8c26 0 42 14 53 34C136 22 152 8 178 8c32 0 62 22 64 62 2 50-32 90-117 152Z'
 function Heart({ member, anchor }) {
   return (
@@ -90,9 +106,13 @@ function Heart({ member, anchor }) {
           <radialGradient id="enamel" cx=".4" cy=".3"><stop offset="0" stopColor="#ffe3ef" /><stop offset=".6" stopColor="#ff9ab8" /><stop offset="1" stopColor="#f06a96" /></radialGradient>
           <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="#fff6" /></pattern>
         </defs>
-        {/* chain + bail */}
-        <path d="M60 0 Q90 40 115 50 M190 0 Q160 40 135 50" fill="none" stroke="#e9a83a" strokeWidth="3" strokeDasharray="6 3" strokeLinecap="round" />
-        <circle cx="125" cy="50" r="11" fill="none" stroke="url(#gold)" strokeWidth="6" />
+        {/* hoop + cap, fixed right onto the heart's top dip (no chain) */}
+        <circle cx="125" cy="66" r="15" fill="none" stroke="#a8711f" strokeWidth="9" />
+        <circle cx="125" cy="66" r="15" fill="none" stroke="url(#gold)" strokeWidth="6" />
+        <path d="M120 54a6 6 0 0 1 10 0" fill="none" stroke="#fffbe8" strokeWidth="2" strokeLinecap="round" />
+        <path d="M113 84h24l-4 18h-16Z" fill="url(#gold)" stroke="#a8711f" strokeWidth="2" strokeLinejoin="round" />
+        <rect x="111" y="80" width="28" height="8" rx="4" fill="url(#gold)" stroke="#a8711f" strokeWidth="2" />
+        <path d="M116 83h12" stroke="#fffbe8" strokeWidth="2" strokeLinecap="round" />
         <g transform="translate(0 56)">
           <path d={HEART} fill="url(#gold)" stroke="#fff" strokeWidth="5" />
           <path d={HEART} fill="none" stroke="#c98a2a" strokeWidth="1.5" transform="translate(125 115) scale(.93) translate(-125 -115)" />
@@ -103,6 +123,11 @@ function Heart({ member, anchor }) {
           <path d="M40 60q-10 18 6 28q10 6 14-4 M210 60q10 18-6 28q-10 6-14-4" fill="none" stroke="#fff8d6" strokeWidth="2.5" strokeLinecap="round" />
           <path d="M125 30l7 8-7 9-7-9Z" fill="#c9b6ff" stroke="#fff" strokeWidth="2" />
           <ellipse cx="70" cy="40" rx="18" ry="7" fill="#fff" opacity=".55" transform="rotate(-30 70 40)" />
+          {/* side hinge */}
+          <g transform="rotate(-20 14 112)">
+            <rect x="6" y="96" width="16" height="32" rx="6" fill="url(#gold)" stroke="#a8711f" strokeWidth="2" />
+            <path d="M7 107h14M7 117h14" stroke="#a8711f" strokeWidth="1.5" />
+          </g>
         </g>
       </svg>
       <span className="absolute inset-x-8 bottom-[22%] top-[36%] flex flex-col items-center justify-center text-center">
