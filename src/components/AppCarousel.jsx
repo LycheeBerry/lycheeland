@@ -41,6 +41,27 @@ function Launching({ app }) {
   )
 }
 
+// Hover pop-out: the game's character peeks up over the box with a name tag, like the old portal strips.
+// Uses `app.peek` art when Leeann draws it; until then the app's icon in a glossy bubble stands in.
+function Peek({ app, x }) {
+  return (
+    <span aria-hidden className="pointer-events-none absolute bottom-[10px] z-20 flex -translate-x-1/2 flex-col items-center" style={{ left: x }}>
+      <span className="animate-[peek-up_.28s_cubic-bezier(.3,1.6,.5,1)_both] origin-bottom">
+        {app.peek ? (
+          <img src={app.peek} alt="" className="h-20 w-auto drop-shadow-[0_3px_0_#0003]" draggable="false" />
+        ) : (
+          <span className="grid size-14 place-items-center rounded-full border-[3px] border-white text-3xl shadow-[0_4px_0_#0002,inset_0_-6px_10px_#0002]" style={{ background: `radial-gradient(circle at 40% 30%, #fff, ${app.bg ? '#ffd6e8' : '#ffd6e8'} 55%, #ff9ab8)` }}>
+            <span className="animate-[tile-bounce_.5s_ease-in-out_infinite_alternate]">{app.icon}</span>
+          </span>
+        )}
+      </span>
+      <span className="-mt-1 animate-[peek-up_.28s_.05s_cubic-bezier(.3,1.6,.5,1)_both] whitespace-nowrap rounded-full border-2 border-white bg-[#a9dcff] px-3 font-round text-xs font-bold text-[#2f5d8a] shadow-[0_2px_0_#5b9bd5]" style={{ transform: 'translateY(28px)' }}>
+        {app.title}
+      </span>
+    </span>
+  )
+}
+
 // A puffy heart turned on its side so its point is the arrow.
 function HeartArrow({ dir, onClick }) {
   return (
@@ -67,6 +88,7 @@ export default function AppCarousel({ apps, label }) {
   const track = useRef(null)
   const nav = useRef(null)
   const [opening, setOpening] = useState(null)
+  const [peek, setPeek] = useState(null) // { app, x } of the hovered tile
   const [full, setFull] = useState(3) // whole tiles visible between the two half tiles
 
   // Fit as many whole tiles as the bar allows, plus a half tile on each end, so both ends match.
@@ -96,7 +118,7 @@ export default function AppCarousel({ apps, label }) {
       if (el.scrollLeft < w * 0.5) el.scrollLeft += w
       else if (el.scrollLeft > w * 1.5) el.scrollLeft -= w
     }
-    const onScroll = () => { clearTimeout(t); t = setTimeout(recenter, 120) }
+    const onScroll = () => { setPeek(null); clearTimeout(t); t = setTimeout(recenter, 120) }
     el.addEventListener('scroll', onScroll, { passive: true })
     return () => { clearTimeout(t); el.removeEventListener('scroll', onScroll) }
   }, [apps.length])
@@ -104,6 +126,12 @@ export default function AppCarousel({ apps, label }) {
   const scroll = (dir) => {
     const el = track.current
     el?.scrollBy({ left: dir * TILE, behavior: 'smooth' })
+  }
+
+  const showPeek = (e, app) => {
+    const r = e.currentTarget.getBoundingClientRect(), n = nav.current.getBoundingClientRect(), t = track.current.getBoundingClientRect()
+    const mid = Math.min(Math.max(r.left + r.width / 2, t.left + 30), t.right - 30) // keep it over the visible box
+    setPeek({ app, x: mid - n.left })
   }
 
   const open = (e, app) => {
@@ -117,7 +145,7 @@ export default function AppCarousel({ apps, label }) {
   }
 
   return (
-    <nav ref={nav} aria-label={label} className="flex min-w-0 flex-1 items-center justify-center gap-1.5">
+    <nav ref={nav} aria-label={label} className="relative flex min-w-0 flex-1 items-center justify-center gap-1.5">
       <HeartArrow dir={-1} onClick={() => scroll(-1)} />
       <div className="shrink-0 rounded-xl bg-[#e0306a] p-[3px] shadow-[inset_0_2px_0_#fff6,0_3px_0_#b01f55]">
         <div
@@ -131,6 +159,10 @@ export default function AppCarousel({ apps, label }) {
               key={a.key}
               href={a.url}
               onClick={(e) => open(e, a)}
+              onMouseEnter={(e) => showPeek(e, a)}
+              onFocus={(e) => showPeek(e, a)}
+              onMouseLeave={() => setPeek(null)}
+              onBlur={() => setPeek(null)}
               aria-label={`Play ${a.title}`}
               aria-hidden={a.clone || undefined}
               tabIndex={a.clone ? -1 : undefined}
@@ -144,6 +176,7 @@ export default function AppCarousel({ apps, label }) {
         </div>
       </div>
       <HeartArrow dir={1} onClick={() => scroll(1)} />
+      {peek && !opening && <Peek key={peek.app.key} app={peek.app} x={peek.x} />}
     </nav>
   )
 }

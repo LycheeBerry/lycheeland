@@ -31,7 +31,7 @@ const Panel = ({ title, className = '', children }) => (
 
 function AppBar() {
   return (
-    <div className="mx-auto mb-3 flex max-w-[1100px] items-center gap-3 rounded-2xl border-4 border-white bg-white px-2.5 py-1 shadow-[0_4px_0_#e7799d]">
+    <div className="mx-auto mt-6 mb-3 flex max-w-[1100px] items-center gap-3 rounded-2xl border-4 border-white bg-white px-2.5 py-1 shadow-[0_4px_0_#e7799d]">
       <span className="shrink-0 font-pixel text-[11px] leading-none text-berry max-sm:hidden">
         play my games at<b className={`block text-lg leading-tight font-normal text-[#ff4f86] ${script}`}>Pixie Pop</b>
       </span>
