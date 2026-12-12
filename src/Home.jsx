@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import LychetteSprite from './components/LychetteSprite'
 import FlipPhone from './components/FlipPhone'
 import AppCarousel from './components/AppCarousel'
+import SpeechBubble from './components/SpeechBubble'
 import { apps, hotPicks, faves, freebies } from './data/home'
 import { useMember, logIn, logOut } from './data/member'
 
@@ -30,9 +31,9 @@ const Panel = ({ title, className = '', children }) => (
 
 function AppBar() {
   return (
-    <div className="mx-auto mb-3 flex max-w-[1100px] items-center gap-3 rounded-2xl border-4 border-white bg-white px-3 py-1.5 shadow-[0_4px_0_#e7799d]">
-      <span className="shrink-0 font-pixel text-xs leading-tight text-berry max-sm:hidden">
-        play my games at<b className={`block text-xl font-normal text-[#ff4f86] ${script}`}>Pixie Pop</b>
+    <div className="mx-auto mb-3 flex max-w-[1100px] items-center gap-3 rounded-2xl border-4 border-white bg-white px-2.5 py-1 shadow-[0_4px_0_#e7799d]">
+      <span className="shrink-0 font-pixel text-[11px] leading-none text-berry max-sm:hidden">
+        play my games at<b className={`block text-lg leading-tight font-normal text-[#ff4f86] ${script}`}>Pixie Pop</b>
       </span>
       <AppCarousel apps={apps} label="Leeann's games and apps" />
     </div>
@@ -77,31 +78,45 @@ function Login({ onLogin }) {
   )
 }
 
+// The points badge: a gold heart locket on a little chain. Lychette perches on top after you log in.
+const HEART = 'M125 222C40 160 6 120 8 70 10 30 40 8 72 8c26 0 42 14 53 34C136 22 152 8 178 8c32 0 62 22 64 62 2 50-32 90-117 152Z'
 function Heart({ member, anchor }) {
   return (
-    <a href={member.nick ? '#/play/likimi' : '#/town'} className="relative mx-auto block aspect-[250/230] w-[240px] drop-shadow-[0_6px_0_#e7799d] transition-transform hover:scale-105">
-      <span ref={anchor} className="absolute left-1/2 top-[4%] size-0" aria-hidden />
-      <svg viewBox="0 0 250 230" className="absolute inset-0 size-full" aria-hidden>
+    <a href={member.nick ? '#/play/likimi' : '#/town'} className="relative mx-auto block aspect-[250/290] w-[230px] drop-shadow-[0_6px_0_#e7799d] transition-transform hover:rotate-2 hover:scale-105">
+      <span ref={anchor} className="absolute left-[30%] top-[25%] size-0" aria-hidden />
+      <svg viewBox="0 0 250 290" className="absolute inset-0 size-full" aria-hidden>
         <defs>
-          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2" fill="#fff8" /></pattern>
-          <radialGradient id="gold" cx=".4" cy=".3"><stop offset="0" stopColor="#fff7d6" /><stop offset=".5" stopColor="#ffd166" /><stop offset="1" stopColor="#eaa63a" /></radialGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff3c4" /><stop offset=".35" stopColor="#ffd166" /><stop offset=".7" stopColor="#e9a83a" /><stop offset="1" stopColor="#ffe08a" /></linearGradient>
+          <radialGradient id="enamel" cx=".4" cy=".3"><stop offset="0" stopColor="#ffe3ef" /><stop offset=".6" stopColor="#ff9ab8" /><stop offset="1" stopColor="#f06a96" /></radialGradient>
+          <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.6" fill="#fff6" /></pattern>
         </defs>
-        <path id="heart" d="M125 222C40 160 6 120 8 70 10 30 40 8 72 8c26 0 42 14 53 34C136 22 152 8 178 8c32 0 62 22 64 62 2 50-32 90-117 152Z" fill="url(#gold)" stroke="#fff" strokeWidth="7" />
-        <path d="M125 222C40 160 6 120 8 70 10 30 40 8 72 8c26 0 42 14 53 34C136 22 152 8 178 8c32 0 62 22 64 62 2 50-32 90-117 152Z" fill="url(#dots)" />
-        <path d="M125 205C52 150 26 116 28 72c2-30 24-46 46-46 22 0 38 14 51 38 13-24 29-38 51-38 22 0 44 16 46 46 2 44-24 78-97 133Z" fill="none" stroke="#fff" strokeWidth="2.5" strokeDasharray="4 5" />
+        {/* chain + bail */}
+        <path d="M60 0 Q90 40 115 50 M190 0 Q160 40 135 50" fill="none" stroke="#e9a83a" strokeWidth="3" strokeDasharray="6 3" strokeLinecap="round" />
+        <circle cx="125" cy="50" r="11" fill="none" stroke="url(#gold)" strokeWidth="6" />
+        <g transform="translate(0 56)">
+          <path d={HEART} fill="url(#gold)" stroke="#fff" strokeWidth="5" />
+          <path d={HEART} fill="none" stroke="#c98a2a" strokeWidth="1.5" transform="translate(125 115) scale(.93) translate(-125 -115)" />
+          <path d={HEART} fill="url(#enamel)" transform="translate(125 118) scale(.8) translate(-125 -118)" />
+          <path d={HEART} fill="url(#dots)" transform="translate(125 118) scale(.8) translate(-125 -118)" />
+          <path d={HEART} fill="none" stroke="#fff" strokeWidth="2" strokeDasharray="3 5" transform="translate(125 120) scale(.72) translate(-125 -120)" />
+          {/* filigree swirls + gem */}
+          <path d="M40 60q-10 18 6 28q10 6 14-4 M210 60q10 18-6 28q-10 6-14-4" fill="none" stroke="#fff8d6" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M125 30l7 8-7 9-7-9Z" fill="#c9b6ff" stroke="#fff" strokeWidth="2" />
+          <ellipse cx="70" cy="40" rx="18" ry="7" fill="#fff" opacity=".55" transform="rotate(-30 70 40)" />
+        </g>
       </svg>
-      <span className="absolute inset-x-5 bottom-[22%] top-[22%] flex flex-col items-center justify-center text-center">
+      <span className="absolute inset-x-8 bottom-[22%] top-[36%] flex flex-col items-center justify-center text-center">
         {member.nick ? (
           <>
-            <b className={`text-xl font-normal text-berry ${chunky}`}>My Points</b>
-            <b className={`text-4xl font-normal text-[#e0306a] [-webkit-text-stroke:1px_#fff] ${chunky}`}>✦ {member.points}</b>
-            <i className={`not-italic text-[#8466d6] underline ${script}`}>spend in Dolltopia ▶</i>
+            <b className={`text-lg font-normal text-white [-webkit-text-stroke:4px_#c2245a] [paint-order:stroke] ${chunky}`}>My Points</b>
+            <b className={`text-4xl font-normal text-white [-webkit-text-stroke:5px_#c2245a] [paint-order:stroke] [text-shadow:0_3px_0_#c2245a] ${chunky}`}>✦ {member.points}</b>
+            <i className={`not-italic text-sm text-white underline [-webkit-text-stroke:3px_#c2245a] [paint-order:stroke] ${script}`}>spend in Dolltopia ▶</i>
           </>
         ) : (
           <>
-            <b className={`text-xl font-normal leading-none text-berry ${chunky}`}>Join the</b>
-            <b className={`text-[34px] font-normal leading-none text-[#e0306a] [-webkit-text-stroke:1px_#fff] ${chunky}`}>Sparkle<br />Club!</b>
-            <i className={`not-italic text-[#8466d6] underline ${script}`}>earn points ✦</i>
+            <b className={`text-lg font-normal leading-none text-white [-webkit-text-stroke:4px_#c2245a] [paint-order:stroke] ${chunky}`}>Join the</b>
+            <b className={`text-[30px] font-normal leading-none text-white [-webkit-text-stroke:5px_#c2245a] [paint-order:stroke] [text-shadow:0_3px_0_#c2245a] ${chunky}`}>Sparkle<br />Club!</b>
+            <i className={`not-italic text-sm text-white underline [-webkit-text-stroke:3px_#c2245a] [paint-order:stroke] ${script}`}>earn points ✦</i>
           </>
         )}
       </span>
@@ -118,6 +133,8 @@ export default function Home() {
   const [pose, setPose] = useState(null)
   const [line, setLine] = useState('Hiii! I’m Lychette. Log in and watch me fly ✦')
   const [burst, setBurst] = useState(0)
+  const [said, setSaid] = useState(0) // bumps so the same line can be said again
+  const [talking, setTalking] = useState(false)
 
   // Lychette's position = the perch by the logo, or the top of the heart once you're logged in.
   useLayoutEffect(() => {
@@ -137,6 +154,7 @@ export default function Home() {
   const onLogin = (earned) => {
     setPose('leap')
     setBurst((b) => b + 1)
+    setSaid((n) => n + 1)
     setLine(earned ? `Yay, you’re here! +${earned} points ✦` : 'Welcome back! See you tomorrow for another point ✦')
     setTimeout(() => setPose('excited'), 700)
     setTimeout(() => setPose(null), 3200)
@@ -144,7 +162,7 @@ export default function Home() {
   const tips = ['Psst! Hidden sparkles are tucked in every shop ✦', 'Check your flip phone, your pixie texts you when something new drops!', 'My Faves are sites Leeann thinks are super cool ♡', 'Hot Picks = what Leeann is making right now!']
   const [tip, setTip] = useState(0)
   const tap = () => {
-    setLine(tips[tip % tips.length]); setTip((t) => t + 1)
+    setLine(tips[tip % tips.length]); setTip((t) => t + 1); setSaid((n) => n + 1)
     setPose('magic'); setTimeout(() => setPose(null), 2200)
   }
 
@@ -178,11 +196,9 @@ export default function Home() {
             style={spot}
           >
             <button type="button" onClick={tap} aria-label="Lychette, tap for a tip" className="pointer-events-auto block w-full cursor-pointer">
-              <div className="animate-float"><LychetteSprite pose={pose} /></div>
+              <div className="animate-float"><LychetteSprite pose={pose} talking={talking && !pose} /></div>
             </button>
-            <p role="status" className={`absolute -left-[155px] w-[150px] animate-pop rounded-2xl border-[3px] border-ink bg-white px-3 py-2 text-sm leading-snug shadow-[3px_3px_0_#5a3d7a33] max-sm:hidden ${member.nick ? 'top-0' : 'top-[66%]'}`} key={line}>
-              {line}
-            </p>
+            <SpeechBubble text={line} id={said} onTalking={setTalking} className="right-[78%] top-[3%] max-sm:hidden" />
           </div>
         )}
         {burst > 0 && (
@@ -207,7 +223,13 @@ export default function Home() {
 
           <div className="flex flex-col items-center gap-4 lg:pt-16">
             <Heart member={member} anchor={heart} />
-            <a href="#/town" className="rounded-full bg-white px-4 py-0.5 font-round text-[#4a90c9] shadow-[0_3px_0_#9cc6e8]">🏠 enter the town ▶</a>
+            <a href="#/town" className="group flex max-w-[280px] items-center gap-3 rounded-2xl border-[3px] border-white bg-gradient-to-b from-[#d9f0ff] to-[#a9dcff] px-3 py-2 shadow-[0_4px_0_#6aa8d8] transition-transform hover:-translate-y-0.5">
+              <span className="text-4xl transition-transform group-hover:-rotate-6" aria-hidden>🏡</span>
+              <span className="leading-tight">
+                <b className={`block text-xl font-normal text-[#2f6fa8] ${chunky}`}>Enter the Town ▶</b>
+                <span className="text-[13px] text-[#2f6fa8]">go <b>behind the scenes</b>: sketches, code &amp; how I built each project 🔧</span>
+              </span>
+            </a>
           </div>
 
           <div className="flex flex-col gap-10 lg:gap-6 lg:pt-6">
